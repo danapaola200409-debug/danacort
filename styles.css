@@ -507,7 +507,6 @@ body {
   height: auto;
   display: block;
   object-fit: cover;
-  filter: grayscale(100%);
 }
 
 /* Information underneath */
