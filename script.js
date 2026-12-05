@@ -3,33 +3,28 @@ const body = document.body
 const btnTheme = document.querySelector('.fa-moon')
 const btnHamburger = document.querySelector('.fa-bars')
 
-const addThemeClass = (bodyClass, btnClass) => {
-  body.classList.add(bodyClass)
-  btnTheme.classList.add(btnClass)
+// Apply exactly one theme: swap the body class and the moon/sun icon together.
+const applyTheme = (theme) => {
+  const dark = theme === 'dark'
+  body.classList.toggle('dark', dark)
+  body.classList.toggle('light', !dark)
+  btnTheme.classList.toggle('fa-sun', dark)
+  btnTheme.classList.toggle('fa-moon', !dark)
 }
 
-const getBodyTheme = localStorage.getItem('portfolio-theme')
-const getBtnTheme = localStorage.getItem('portfolio-btn-theme')
-
-addThemeClass(getBodyTheme, getBtnTheme)
+// Only 'light' or 'dark' are valid; anything else (e.g. nothing saved yet) means light.
+applyTheme(localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light')
+localStorage.removeItem('portfolio-btn-theme')
 
 const isDark = () => body.classList.contains('dark')
 
-const setTheme = (bodyClass, btnClass) => {
-
-	body.classList.remove(localStorage.getItem('portfolio-theme'))
-	btnTheme.classList.remove(localStorage.getItem('portfolio-btn-theme'))
-
-  addThemeClass(bodyClass, btnClass)
-
-	localStorage.setItem('portfolio-theme', bodyClass)
-	localStorage.setItem('portfolio-btn-theme', btnClass)
+const toggleTheme = () => {
+  const theme = isDark() ? 'light' : 'dark'
+  applyTheme(theme)
+  localStorage.setItem('portfolio-theme', theme)
 }
 
-const toggleTheme = () =>
-	isDark() ? setTheme('light', 'fa-moon') : setTheme('dark', 'fa-sun')
-
-btnTheme.addEventListener('click', toggleTheme)
+btnTheme.closest('button').addEventListener('click', toggleTheme)
 
 const displayList = () => {
 	const navUl = document.querySelector('.nav__list')
@@ -45,7 +40,7 @@ const displayList = () => {
 	}
 }
 
-btnHamburger.addEventListener('click', displayList)
+btnHamburger.closest('button').addEventListener('click', displayList)
 
 const scrollUp = () => {
 	const btnScrollTop = document.querySelector('.scroll-top')
