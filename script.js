@@ -56,3 +56,40 @@ const scrollUp = () => {
 }
 
 document.addEventListener('scroll', scrollUp)
+
+const y2kScrollArt = document.querySelector('.y2k-scroll-art')
+
+const moveY2KArt = () => {
+	if (!y2kScrollArt) return
+
+	const scrollOffset = window.scrollY * 0.08
+	y2kScrollArt.style.transform = `translateY(${-scrollOffset}px) rotate(-8deg)`
+}
+
+document.addEventListener('scroll', moveY2KArt, { passive: true })
+moveY2KArt()
+
+const projectTrack = document.querySelector('.portfolio-projects')
+const projectScrollButton = document.querySelector('.project-scroll-button')
+const projectCards = projectTrack ? [...projectTrack.querySelectorAll('.portfolio-project')] : []
+let currentProject = 0
+
+const showNextProject = () => {
+
+	if (!projectTrack || projectCards.length < 2) return
+
+	currentProject = (currentProject + 1) % projectCards.length
+	projectCards[currentProject].scrollIntoView({
+		behavior: 'smooth',
+		block: 'nearest',
+		inline: 'start',
+	})
+}
+
+if (projectScrollButton) {
+	projectScrollButton.addEventListener('click', showNextProject)
+}
+
+if (projectCards.length > 1) {
+	setInterval(showNextProject, 7000)
+}

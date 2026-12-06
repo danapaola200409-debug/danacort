@@ -244,6 +244,12 @@ button {
   justify-content: space-between;
 }
 
+.site-logo {
+  display: block;
+  width: 72px;
+  height: auto;
+}
+
 main {
   max-width: 1100px;
   width: 95%;
@@ -388,6 +394,27 @@ main {
   transition: transform 0.2s ease-in-out;
 }
 
+.y2k-scroll-art {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  width: min(50vw, 700px);
+  height: auto;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  will-change: transform;
+  transition: transform 0.15s ease-out;
+}
+
+header,
+main,
+footer,
+.scroll-container {
+  position: relative;
+  z-index: 1;
+}
+
 @media (max-width: 600px) {
   .header {
     height: 6em;
@@ -514,13 +541,13 @@ body {
 
 .red-mark {
   position: absolute;
-  width: 42px;
-  height: 18px;
+  width: 80px !important;
+  height: auto !important;
   right: 7%;
   bottom: 8%;
-  background-color: #d57f2a;
-  clip-path: polygon(3% 22%, 94% 0, 100% 65%, 12% 100%);
   transform: rotate(-12deg);
+  mix-blend-mode: multiply;
+  object-fit: contain !important;
   pointer-events: none;
 }
 
@@ -583,4 +610,61 @@ body {
     gap: 20px;
     margin-top: 35px;
   }
+}
+
+/* Horizontal project card scrolling */
+
+.projects__grid {
+  display: flex;
+  gap: 2em;
+  max-width: 1100px;
+  margin: 0 auto;
+  overflow-x: auto;
+  padding: 0 0.25em 1.25em;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.projects__grid .project {
+  flex: 0 0 min(85%, 22em);
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+/* Horizontal scrolling for Project 01 and Project 02 */
+
+.portfolio-projects {
+  display: flex;
+  gap: 60px;
+  overflow-x: auto;
+  padding-bottom: 1.5em;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.portfolio-projects::-webkit-scrollbar {
+  display: none;
+}
+
+.portfolio-projects .portfolio-project {
+  flex: 0 0 min(90vw, 1100px);
+  margin-bottom: 0;
+  scroll-snap-align: start;
+}
+
+.project-scroll-button {
+  display: block;
+  margin: 1.5em 0 0 auto;
+  padding: 0.7em 1.2em;
+  border: 2px solid #482e64;
+  color: #482e64;
+  background-color: #f5f5f3;
+  font: inherit;
+  cursor: pointer;
+}
+
+.project-scroll-button:hover,
+.project-scroll-button:focus-visible {
+  color: #f5f5f3;
+  background-color: #482e64;
 }
