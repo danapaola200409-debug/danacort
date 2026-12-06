@@ -57,18 +57,6 @@ const scrollUp = () => {
 
 document.addEventListener('scroll', scrollUp)
 
-const y2kScrollArt = document.querySelector('.y2k-scroll-art')
-
-const moveY2KArt = () => {
-	if (!y2kScrollArt) return
-
-	const scrollOffset = window.scrollY * 0.08
-	y2kScrollArt.style.transform = `translateY(${-scrollOffset}px) rotate(-8deg)`
-}
-
-document.addEventListener('scroll', moveY2KArt, { passive: true })
-moveY2KArt()
-
 const projectTrack = document.querySelector('.portfolio-projects')
 const projectScrollButton = document.querySelector('.project-scroll-button')
 const projectCards = projectTrack ? [...projectTrack.querySelectorAll('.portfolio-project')] : []
