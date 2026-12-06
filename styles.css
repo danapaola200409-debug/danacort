@@ -499,6 +499,7 @@ body {
 /* Project image */
 
 .project-image {
+  position: relative;
   width: 100%;
 }
 
@@ -507,6 +508,18 @@ body {
   height: auto;
   display: block;
   object-fit: cover;
+}
+
+.red-mark {
+  position: absolute;
+  width: 42px;
+  height: 18px;
+  right: 7%;
+  bottom: 8%;
+  background-color: #d57f2a;
+  clip-path: polygon(3% 22%, 94% 0, 100% 65%, 12% 100%);
+  transform: rotate(-12deg);
+  pointer-events: none;
 }
 
 /* Information underneath */
