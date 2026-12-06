@@ -405,7 +405,7 @@ main {
 .y2k-scroll-art {
   position: absolute;
   left: 0;
-  bottom: -180;
+  bottom: -100;
   z-index: 0;
   width: min(78vw, 560px);
   height: auto;
@@ -511,6 +511,51 @@ body {
   line-height: 0.95;
   letter-spacing: -3px;
   text-transform: uppercase;
+}
+
+.project-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-title-link:hover,
+.project-title-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.project-detail {
+  max-width: 1250px;
+  width: 90%;
+  margin: 5em auto;
+}
+
+.project-detail__back {
+  display: inline-block;
+  margin-bottom: 3em;
+}
+
+.project-detail__title {
+  margin-bottom: 0.4em;
+}
+
+.project-detail__gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5em;
+  margin-top: 3em;
+}
+
+.project-detail__gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 700px) {
+  .project-detail__gallery {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Small text above titles */
