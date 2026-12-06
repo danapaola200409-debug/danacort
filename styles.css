@@ -374,6 +374,13 @@ main {
   position: relative;
 }
 
+.contact-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+}
+
 .footer {
   padding: 3em 0;
   margin-top: 4em;
@@ -396,13 +403,13 @@ main {
 }
 
 .y2k-scroll-art {
-  position: relative;
+  position: absolute;
   left: 0;
-  bottom: -180px;
-  z-index: 2;
-  width: 700px;
+  bottom: -180;
+  z-index: 0;
+  width: min(78vw, 560px);
   height: auto;
-  pointer-events: none;
+  pointer-events: auto;
   opacity: 0.75;
 }
 
@@ -548,6 +555,18 @@ body {
   bottom: -12%;
   z-index: 3;
   transform: rotate(-12deg);
+  mix-blend-mode: multiply; opacity: 0.75;
+  object-fit: contain !important;
+  pointer-events: none;
+}
+
+.secondary-mark {
+  position: absolute;
+  top: 3%;
+  left: 2%;
+  width: 50px !important;
+  height: auto !important;
+  z-index: 4;
   mix-blend-mode: multiply; opacity: 0.75;
   object-fit: contain !important;
   pointer-events: none;
